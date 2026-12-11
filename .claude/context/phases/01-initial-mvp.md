@@ -90,6 +90,14 @@ Al terminar, actualizar el estado de esta fase y registrar brevemente los result
 - Rosa profundo `#9E4F62` como color primario; el púrpura queda como acento (D-012).
 - Portadas reales de Behance, con autorización de Laura (D-012).
 
+### Refinamiento antes de presentar a Laura (2026-12-10, D-014)
+- Hero sin el párrafo descriptivo: los proyectos aparecen antes, a 747px en móvil (antes, a unos 1000px).
+- CV simplificado: título, una frase, vistas previas, «Ver PDF» y «Descargar» por idioma, y una nota de ejemplo.
+- «Sobre mí» con presentación editorial y sin la nota de edición.
+- Contacto con el título «Sigue mi trabajo» y un botón al perfil de Behance.
+- Avisos de demo solo en el badge del hero y en una línea del footer.
+- Validado: `npm run check` sin errores, build correcto, sin scroll horizontal a 320, 375, 768 y 1440px, áreas táctiles de al menos 44px, 11 assets con respuesta 200 y todas las anclas con destino.
+
 ### Pendientes
 - Portadas en alta resolución, si Laura aporta los originales (hoy son las miniaturas de 808 px de Behance).
 - Datos reales de Laura: bio, LinkedIn y correo (opcionales), y contenido del CV.

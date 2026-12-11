@@ -69,7 +69,7 @@ Las fuentes son Manrope (títulos) y DM Sans (cuerpo), servidas localmente con F
 | Elemento | Estado |
 |---|---|
 | Proyectos | 4 proyectos reales de Behance, con título, enlace y portada original, verificados el 2026-12-10. Las portadas se usan con autorización de Laura. |
-| Bio | Texto provisional del brief, con nota de edición. |
+| Bio | Texto provisional del brief. El aviso de contenido provisional está en el footer. |
 | Contacto | Solo Behance. LinkedIn y correo, pendientes de confirmar. |
 | CV | Plantilla con campos entre corchetes, en español e inglés. |
 | Ilustración del hero | SVG original genérico; no representa a Laura. |
