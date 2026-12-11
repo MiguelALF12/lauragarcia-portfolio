@@ -3,16 +3,16 @@ import { copy, portfolio } from '../data/portfolio';
 ---
 
 <section id="about" class="section about" aria-labelledby="about-title">
-  <div class="container about__grid">
+  <div class="container about__inner">
     <svg class="about__shape" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
       <path d="M100 18c34 0 72 22 78 58s-18 80-58 96-86-4-98-42S54 18 100 18Z" fill="var(--color-rose)" opacity="0.6" />
       <path d="M150 34c0 14 0 14 14 14-14 0-14 0-14 14 0-14 0-14-14-14 14 0 14 0 14-14Z" fill="var(--color-action)" />
       <path d="M40 150c18-30 58-38 92-20" fill="none" stroke="var(--color-ink)" stroke-width="1.5" stroke-linecap="round" />
     </svg>
     <div class="about__text">
+      <p class="eyebrow">{copy.about.eyebrow}</p>
       <h2 id="about-title">{copy.about.title}</h2>
       <p class="about__bio">{portfolio.bio}</p>
-      {portfolio.isDemo && <p class="about__note">{copy.about.editNote}</p>}
     </div>
   </div>
 </section>
@@ -24,42 +24,52 @@ import { copy, portfolio } from '../data/portfolio';
     margin-inline: clamp(0px, 2vw, 24px);
   }
 
-  .about__grid {
+  .about__inner {
+    position: relative;
     display: grid;
     gap: 2rem;
     align-items: center;
   }
 
   .about__shape {
-    width: min(200px, 36vw);
+    position: absolute;
+    top: -12px;
+    right: var(--gutter);
+    width: 72px;
   }
 
   .about__text {
     display: grid;
-    gap: 1.25rem;
-    max-width: 56ch;
+    gap: 1rem;
+    max-width: 40rem;
+  }
+
+  .about__text h2 {
+    padding-right: 80px;
   }
 
   .about__bio {
-    font-size: var(--text-lead);
-    line-height: 1.5;
-  }
-
-  .about__note {
-    padding-left: 1rem;
-    border-left: 3px solid var(--color-rose);
-    font-size: var(--text-small);
-    color: var(--color-muted);
+    font-family: var(--font-heading);
+    font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem);
+    font-weight: 500;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
   }
 
   @media (min-width: 900px) {
-    .about__grid {
+    .about__inner {
       grid-template-columns: 1fr 2fr;
       gap: 4rem;
     }
 
     .about__shape {
+      position: static;
+      width: 180px;
       justify-self: center;
+    }
+
+    .about__text h2 {
+      padding-right: 0;
     }
   }
 </style>

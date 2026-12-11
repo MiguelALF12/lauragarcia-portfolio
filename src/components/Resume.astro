@@ -30,34 +30,22 @@ const newTab = ' (PDF, se abre en una pestaña nueva)';
     <div class="resume__text">
       <h2 id="cv-title">{cv.title}</h2>
       <p class="resume__intro">{cv.intro}</p>
-      <ul class="resume__features">
-        {cv.features.map((f) => <li>{f}</li>)}
+
+      <ul class="resume__doc-list">
+        {files.map((file, i) => (
+          <li class="resume__doc">
+            <span class="resume__doc-lang" lang={file.lang}>{file.label}</span>
+            <div class="button-group button-group--compact">
+              <a class="button button--secondary" href={asset(file.href)} hreflang={file.lang} type="application/pdf" target="_blank" rel="noopener noreferrer">
+                {cv.viewLabel}<span class="visually-hidden"> {file.label}{newTab}</span>
+              </a>
+              <a class={`button ${i === 0 ? 'button--primary' : 'button--secondary'}`} href={asset(file.href)} hreflang={file.lang} type="application/pdf" download>
+                {cv.downloadLabel}<span class="visually-hidden"> {file.label} (PDF)</span>
+              </a>
+            </div>
+          </li>
+        ))}
       </ul>
-
-      <div class="resume__example">
-        <p class="eyebrow">{cv.exampleLabel}</p>
-        <p class="resume__quote">«{cv.example}»</p>
-        <p class="resume__advice">{cv.advice}</p>
-      </div>
-
-      <div class="resume__docs">
-        <p class="eyebrow">{cv.documentsLabel}</p>
-        <ul class="resume__doc-list">
-          {files.map((file, i) => (
-            <li class="resume__doc">
-              <span class="resume__doc-lang" lang={file.lang}>{file.label}</span>
-              <div class="button-group button-group--compact">
-                <a class="button button--secondary" href={asset(file.href)} hreflang={file.lang} type="application/pdf" target="_blank" rel="noopener noreferrer">
-                  {cv.viewLabel}<span class="visually-hidden"> {file.label}{newTab}</span>
-                </a>
-                <a class={`button ${i === 0 ? 'button--primary' : 'button--secondary'}`} href={asset(file.href)} hreflang={file.lang} type="application/pdf" download>
-                  {cv.downloadLabel}<span class="visually-hidden"> {file.label} (PDF)</span>
-                </a>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
 
       <p class="resume__disclaimer">{cv.disclaimer}</p>
     </div>
@@ -69,7 +57,7 @@ const newTab = ' (PDF, se abre en una pestaña nueva)';
     background: var(--color-rose-soft);
     border-radius: clamp(56px, 10vw, 120px) clamp(28px, 4vw, 48px) clamp(28px, 4vw, 48px) clamp(28px, 4vw, 48px);
     margin-inline: clamp(0px, 2vw, 24px);
-    margin-top: var(--section-space);
+    margin-top: calc(var(--section-space) / 2);
   }
 
   .resume__grid {
@@ -80,7 +68,7 @@ const newTab = ' (PDF, se abre en una pestaña nueva)';
 
   .resume__previews {
     position: relative;
-    width: min(340px, 78vw);
+    width: min(340px, 72vw);
     aspect-ratio: 1 / 1.12;
     justify-self: center;
   }
@@ -140,55 +128,30 @@ const newTab = ' (PDF, se abre en una pestaña nueva)';
 
   .resume__text {
     display: grid;
-    gap: 1.25rem;
+    gap: 1rem;
     max-width: 60ch;
   }
 
   .resume__intro {
     font-size: var(--text-lead);
     line-height: 1.5;
-  }
-
-  .resume__features {
-    display: grid;
-    gap: 0.4rem;
-    margin: 0;
-    padding-left: 1.25rem;
     color: var(--color-muted);
   }
 
-  .resume__features li::marker {
-    color: var(--color-action);
-  }
 
-  .resume__example {
-    display: grid;
-    gap: 0.5rem;
-    padding: 1.25rem 1.5rem;
-    border-radius: var(--radius);
-    background: var(--color-surface);
-  }
 
-  .resume__quote {
-    font-family: var(--font-heading);
-    font-weight: 600;
-  }
 
-  .resume__advice,
+
   .resume__disclaimer {
     font-size: var(--text-small);
     color: var(--color-muted);
   }
 
-  .resume__docs {
-    display: grid;
-    gap: 0.75rem;
-  }
 
   .resume__doc-list {
     display: grid;
     gap: 0.75rem;
-    margin: 0;
+    margin: 0.5rem 0 0;
     padding: 0;
     list-style: none;
   }

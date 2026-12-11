@@ -5,6 +5,7 @@ import { copy } from '../data/portfolio';
 <footer class="footer">
   <div class="container footer__inner">
     <p>{copy.footer}</p>
+    <p class="footer__note">{copy.footerNote}</p>
   </div>
 </footer>
 
@@ -18,5 +19,10 @@ import { copy } from '../data/portfolio';
     font-size: var(--text-small);
     color: var(--color-muted);
     text-align: center;
+  }
+
+  .footer__note {
+    margin-top: 0.25rem;
+    font-size: 0.8125rem;
   }
 </style>
