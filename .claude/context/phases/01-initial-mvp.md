@@ -84,8 +84,14 @@ Al terminar, actualizar el estado de esta fase y registrar brevemente los result
   - El apilado de las secciones Sobre mí y CV en tablet.
   - Los radios de esquina en móvil.
 
+### Ajustes posteriores (2026-12-10)
+- Vista previa de los dos PDFs en la sección CV, con enlaces «Ver PDF» y «Descargar» por idioma (D-013).
+- Botones del mismo ancho dentro de cada grupo y a ancho completo en móvil (D-013).
+- Rosa profundo `#9E4F62` como color primario; el púrpura queda como acento (D-012).
+- Portadas reales de Behance, con autorización de Laura (D-012).
+
 ### Pendientes
-- Autorización de Laura para usar las portadas reales de Behance.
+- Portadas en alta resolución, si Laura aporta los originales (hoy son las miniaturas de 808 px de Behance).
 - Datos reales de Laura: bio, LinkedIn y correo (opcionales), y contenido del CV.
 - DOCX del CV (opcional, no implementado).
 - URL en la raíz (subdominio, Cloudflare/Netlify o dominio de Laura): pospuesta por decisión del propietario (D-011).

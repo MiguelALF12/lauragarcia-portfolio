@@ -31,12 +31,12 @@ Todo el texto visible está en archivos de contenido, separado del código:
   - Cada proyecto tiene `title`, `image`, `alt`, `url` e `isPlaceholder`. Con `isPlaceholder: true` la tarjeta muestra la etiqueta «Ejemplo de presentación».
 - `src/data/cv.ts`: contenido del CV en español (`es`) e inglés (`en`).
 
-### Usar las portadas reales de Behance
+### Portadas de los proyectos
 
-Hoy las tarjetas usan composiciones SVG originales, porque las portadas de Behance son «All Rights Reserved». Si Laura autoriza su uso:
+Las tarjetas usan las portadas reales de Behance (808 × 632 px, WebP), con autorización de Laura (D-012). Para cambiar o agregar un proyecto:
 
-1. Guarda cada portada en `public/images/projects/` como WebP de unos 1200 px de ancho. Por ejemplo: `cwebp -q 82 -resize 1200 0 portada.png -o public/images/projects/santo-bambu.webp`.
-2. En `src/data/portfolio.ts`, cambia `image` por la nueva ruta, actualiza `alt` con una descripción real y pon `isPlaceholder: false`.
+1. Guarda la portada en `public/images/projects/` como WebP. Por ejemplo: `cwebp -q 85 portada.png -o public/images/projects/nuevo.webp`.
+2. En `src/data/portfolio.ts`, agrega el proyecto con `image`, una descripción real en `alt`, la `url` de Behance e `isPlaceholder: false`.
 
 ### Regenerar el CV
 
@@ -44,7 +44,7 @@ Hoy las tarjetas usan composiciones SVG originales, porque las portadas de Behan
 CV_PORTFOLIO_URL=https://miguelalf12.me/lauragarcia-portfolio/ npm run cv
 ```
 
-Sin `CV_PORTFOLIO_URL`, el PDF muestra `[URL del portafolio]`. Los PDF se versionan en git, así que hay que commitearlos junto con cualquier cambio en `src/data/cv.ts`. El CV es una plantilla de ejemplo: ningún formato garantiza superar un filtro ATS.
+Sin `CV_PORTFOLIO_URL`, el PDF muestra `[URL del portafolio]`. El script también genera las vistas previas de la primera página en `public/cv/previews/`; para eso necesita `sips` (incluido en macOS) y `cwebp`. Sin ellos, genera los PDF y conserva las vistas previas existentes. Los PDF y sus vistas previas se versionan en git, así que hay que commitearlos junto con cualquier cambio en `src/data/cv.ts`. El CV es una plantilla de ejemplo: ningún formato garantiza superar un filtro ATS.
 
 ## Paleta y tipografía
 
@@ -55,12 +55,12 @@ Los tokens están en `src/styles/global.css`.
 | background | `#FAF7F8` | Fondo general |
 | surface | `#FFFFFF` | Superficies |
 | rose | `#D5A3AE` | Palo de rosa, formas |
-| purple | `#B9A5DB` | Púrpura pastel |
+| purple | `#B9A5DB` | Púrpura pastel, solo como acento en ilustraciones |
 | blue | `#C6E0F2` | Azul bebé |
 | gray | `#E6E4E9` | Separadores |
 | ink | `#302B38` | Texto principal |
 | muted | `#625D6B` | Texto secundario |
-| action | `#59416F` | Botones |
+| action | `#9E4F62` | Color primario: botones y acentos (rosa profundo, contraste 5,6:1 con texto blanco) |
 
 Las fuentes son Manrope (títulos) y DM Sans (cuerpo), servidas localmente con Fontsource.
 
@@ -68,7 +68,7 @@ Las fuentes son Manrope (títulos) y DM Sans (cuerpo), servidas localmente con F
 
 | Elemento | Estado |
 |---|---|
-| Proyectos | 4 títulos y enlaces reales verificados en Behance el 2026-12-10. Las imágenes son placeholders originales. |
+| Proyectos | 4 proyectos reales de Behance, con título, enlace y portada original, verificados el 2026-12-10. Las portadas se usan con autorización de Laura. |
 | Bio | Texto provisional del brief, con nota de edición. |
 | Contacto | Solo Behance. LinkedIn y correo, pendientes de confirmar. |
 | CV | Plantilla con campos entre corchetes, en español e inglés. |
@@ -112,7 +112,7 @@ En GitHub se definen como variables del repositorio (**Settings → Secrets and 
 
 ## Limitaciones conocidas
 
-- Las portadas reales de Behance no se usan sin la autorización de Laura.
+- Las portadas son las miniaturas de Behance (808 px de ancho). Para mayor nitidez en pantallas grandes, Laura puede aportar los archivos originales.
 - No hay versión DOCX del CV; es opcional en el brief.
 - El sitio no tiene versiones por idioma: los visitantes lo traducen con su navegador. El CV sí tiene una versión por idioma.
 
