@@ -6,7 +6,7 @@ import { asset, copy } from '../data/portfolio';
 
 // Indexing stays off until publication is approved (D-003).
 const allowIndex = import.meta.env.PUBLIC_ALLOW_INDEX === 'true';
-const canonical = new URL(import.meta.env.BASE_URL, Astro.site).href;
+const canonical = new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/'), Astro.site).href;
 ---
 
 <!doctype html>
