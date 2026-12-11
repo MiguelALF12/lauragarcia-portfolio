@@ -24,7 +24,7 @@ const { hero } = copy;
 
 <style>
   .hero {
-    padding-block: 40px var(--section-space);
+    padding-block: 32px 0;
   }
 
   .hero__grid {
@@ -70,17 +70,27 @@ const { hero } = copy;
 
   .hero__art img {
     width: 100%;
-    max-width: 520px;
+    max-width: 420px;
     margin-inline: auto;
   }
 
-  @media (min-width: 900px) {
+  @media (min-width: 768px) {
     .hero {
-      padding-top: 64px;
+      padding-top: 56px;
     }
 
     .hero__grid {
       grid-template-columns: 55fr 45fr;
+      gap: 2rem;
+    }
+
+    .hero__art img {
+      max-width: 520px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero__grid {
       gap: 3rem;
     }
   }

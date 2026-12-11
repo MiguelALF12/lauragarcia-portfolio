@@ -37,6 +37,9 @@ import { copy } from '../data/portfolio';
     font-size: 1.5rem;
     letter-spacing: -0.03em;
     text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 
   .navbar__links {
@@ -50,8 +53,11 @@ import { copy } from '../data/portfolio';
   .navbar__links a {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     min-height: 44px;
+    min-width: 44px;
     padding: 0 0.75rem;
+    white-space: nowrap;
     border-radius: 999px;
     font-weight: 500;
     font-size: 0.95rem;
@@ -66,8 +72,17 @@ import { copy } from '../data/portfolio';
   }
 
   @media (max-width: 400px) {
+    .navbar__links {
+      gap: 0;
+    }
+
     .navbar__links a {
       padding: 0 0.5rem;
+      font-size: 0.875rem;
+    }
+
+    .navbar__wordmark {
+      font-size: 1.3rem;
     }
   }
 </style>

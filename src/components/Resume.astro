@@ -61,7 +61,7 @@ const [primary, ...others] = portfolio.resume.pdf;
 <style>
   .resume {
     background: var(--color-rose-soft);
-    border-radius: 120px 48px 48px 48px;
+    border-radius: clamp(56px, 10vw, 120px) clamp(28px, 4vw, 48px) clamp(28px, 4vw, 48px) clamp(28px, 4vw, 48px);
     margin-inline: clamp(0px, 2vw, 24px);
     margin-top: var(--section-space);
   }
@@ -73,7 +73,7 @@ const [primary, ...others] = portfolio.resume.pdf;
   }
 
   .resume__sheet {
-    width: min(240px, 60vw);
+    width: min(240px, 46vw);
     justify-self: center;
     transform: rotate(-3deg);
     filter: drop-shadow(0 12px 24px rgb(48 43 56 / 0.08));
@@ -127,7 +127,7 @@ const [primary, ...others] = portfolio.resume.pdf;
     gap: 0.75rem;
   }
 
-  @media (min-width: 768px) {
+  @media (min-width: 900px) {
     .resume__grid {
       grid-template-columns: 1fr 2fr;
       gap: 4rem;

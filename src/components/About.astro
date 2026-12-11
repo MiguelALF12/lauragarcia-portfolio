@@ -20,7 +20,7 @@ import { copy, portfolio } from '../data/portfolio';
 <style>
   .about {
     background: var(--color-lavender-soft);
-    border-radius: 48px 48px 48px 120px;
+    border-radius: clamp(28px, 4vw, 48px) clamp(28px, 4vw, 48px) clamp(28px, 4vw, 48px) clamp(56px, 10vw, 120px);
     margin-inline: clamp(0px, 2vw, 24px);
   }
 
@@ -31,7 +31,7 @@ import { copy, portfolio } from '../data/portfolio';
   }
 
   .about__shape {
-    width: min(200px, 50vw);
+    width: min(200px, 36vw);
   }
 
   .about__text {
@@ -52,7 +52,7 @@ import { copy, portfolio } from '../data/portfolio';
     color: var(--color-muted);
   }
 
-  @media (min-width: 768px) {
+  @media (min-width: 900px) {
     .about__grid {
       grid-template-columns: 1fr 2fr;
       gap: 4rem;
