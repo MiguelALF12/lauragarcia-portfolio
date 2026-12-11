@@ -8,10 +8,12 @@
   --color-gray: #e6e4e9;
   --color-ink: #302b38;
   --color-muted: #625d6b;
-  --color-action: #59416f;
-  --color-action-hover: #4a3560;
+  /* Primary action: deep dusty rose, 5.6:1 with white text (D-012). */
+  --color-action: #9e4f62;
+  --color-action-hover: #8e4457;
   --color-lavender-soft: #f3effa;
   --color-rose-soft: #f8eef0;
+  --color-blue-soft: #eef5fb;
 
   --font-heading: 'Manrope Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-body: 'DM Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -129,6 +131,38 @@ a {
   font-size: 1rem;
   text-decoration: none;
   transition: background-color var(--transition), color var(--transition), transform var(--transition);
+}
+
+/* Groups share one width per button: the widest label sets it. */
+.button-group {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 0.75rem;
+}
+
+@media (max-width: 479px) {
+  .button {
+    width: 100%;
+  }
+
+  .button-group--stack {
+    grid-auto-flow: row;
+  }
+}
+
+@media (min-width: 480px) {
+  .button {
+    min-width: 12.5rem;
+  }
+
+  .button-group {
+    width: fit-content;
+  }
+
+  .button-group--compact .button {
+    min-width: 8.5rem;
+  }
 }
 
 .button--primary {

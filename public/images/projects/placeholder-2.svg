@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
-  <!-- Original abstract placeholder, not project artwork. -->
-  <rect width="800" height="600" fill="#F3EFFA"/>
-  <circle cx="330" cy="300" r="170" fill="#B9A5DB"/>
-  <circle cx="500" cy="300" r="120" fill="none" stroke="#59416F" stroke-width="3"/>
-  <circle cx="560" cy="180" r="46" fill="#D5A3AE"/>
-  <path d="M330 220Q330 300 410 300Q330 300 330 380Q330 300 250 300Q330 300 330 220Z" fill="#FFFFFF"/>
-  <path d="M110 500h160" stroke="#302B38" stroke-width="3" stroke-linecap="round"/>
-</svg>
