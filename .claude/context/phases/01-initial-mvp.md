@@ -2,7 +2,7 @@
 
 Estado inicial: pendiente.
 
-Estado actual: implementación local completa y validada; despliegue bloqueado (ver «Resultados»).
+Estado actual: completada. Desplegada en https://miguelalf12.me/lauragarcia-portfolio/ y verificada (ver «Resultados»).
 
 ## Contexto obligatorio
 
@@ -63,12 +63,30 @@ Al terminar, actualizar el estado de esta fase y registrar brevemente los result
 - Navegador a 1440px y a 375px (emulación móvil): sin scroll horizontal; las anclas `#home`, `#work`, `#about`, `#cv` y `#contact` existen; todas las imágenes tienen `alt`; `lang="es"`; `robots: noindex, nofollow`.
 - PDFs: 1 página cada uno; texto extraído con pypdf, completo y en orden correcto.
 
-### Bloqueos
-- Despliegue: el token de `gh` en este equipo es inválido y no hay remoto configurado. Para desplegar hacen falta `gh auth login`, aprobar la creación del repositorio público y activar Pages con «GitHub Actions».
+### Despliegue
+- Repositorio público: https://github.com/MiguelALF12/lauragarcia-portfolio. Pages está configurado con «GitHub Actions» y `SITE_URL=https://miguelalf12.me` (D-011).
+- URL: https://miguelalf12.me/lauragarcia-portfolio/. Los workflows terminaron con éxito y sin avisos después de actualizar las actions.
+- Verificación en el sitio publicado (emulación móvil a 375px):
+  - Sin scroll horizontal.
+  - 9 assets responden 200, incluidos CSS, SVGs, favicon y ambos PDFs.
+  - Todas las anclas tienen destino.
+  - Los enlaces externos llevan `noopener noreferrer`.
+  - Manrope y DM Sans se cargan.
+  - La URL canónica tiene barra final y hay `noindex`.
+- El PDF descargado del sitio publicado ocupa 1 página y contiene la URL real del portafolio.
+
+### Revisión responsive
+- Probado a 320, 375, 768, 1440 y 1920px. Se corrigieron:
+  - El enlace «Sobre mí» que se partía en el navbar.
+  - Áreas táctiles menores de 44px.
+  - El hero apilado en tablet.
+  - El espacio doble entre el hero y los proyectos.
+  - El apilado de las secciones Sobre mí y CV en tablet.
+  - Los radios de esquina en móvil.
 
 ### Pendientes
-- Desplegar y verificar la URL real; después regenerar el CV con `CV_PORTFOLIO_URL` y actualizar la URL en el README.
 - Autorización de Laura para usar las portadas reales de Behance.
 - Datos reales de Laura: bio, LinkedIn y correo (opcionales), y contenido del CV.
 - DOCX del CV (opcional, no implementado).
+- URL en la raíz (subdominio, Cloudflare/Netlify o dominio de Laura): pospuesta por decisión del propietario (D-011).
 - `npm audit` reporta vulnerabilidades moderadas en dependencias transitivas; revisar al actualizar Astro.
