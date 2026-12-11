@@ -11,7 +11,7 @@ const { hero } = copy;
       <h1>{hero.title}</h1>
       <p class="hero__subtitle">{hero.subtitle}</p>
       <p class="hero__body">{hero.text}</p>
-      <div class="hero__actions">
+      <div class="hero__actions button-group button-group--stack">
         <a class="button button--primary" href={hero.primaryCta.href}>{hero.primaryCta.label}</a>
         <a class="button button--secondary" href={hero.secondaryCta.href}>{hero.secondaryCta.label}</a>
       </div>
@@ -62,10 +62,13 @@ const { hero } = copy;
   }
 
   .hero__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
     margin-top: 0.75rem;
+  }
+
+  @media (max-width: 479px) {
+    .hero__actions {
+      width: 100%;
+    }
   }
 
   .hero__art img {
