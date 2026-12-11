@@ -1,0 +1,81 @@
+// Generates the sample CV PDFs into public/cv/ (D-007).
+// Usage: CV_PORTFOLIO_URL=https://... npm run cv
+// Commit the regenerated PDFs together with any CV content change.
+import { createWriteStream, mkdirSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import PDFDocument from 'pdfkit';
+import { cv, BEHANCE } from '../src/data/cv.ts';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const outDir = join(root, 'public', 'cv');
+mkdirSync(outDir, { recursive: true });
+
+const portfolioUrl = process.env.CV_PORTFOLIO_URL;
+const MM = 72 / 25.4;
+const MARGIN = 18 * MM;
+const INK = '#111111';
+const GRAY = '#444444';
+
+function build(content) {
+  return new Promise((resolve, reject) => {
+    const doc = new PDFDocument({
+      size: 'A4',
+      margin: MARGIN,
+      lang: content.lang,
+      tagged: true,
+      displayTitle: true,
+      info: {
+        Title: content.docTitle,
+        Author: 'Laura García',
+        Subject: content.notice,
+        Keywords: 'CV, diseño gráfico, graphic design, portfolio',
+        CreationDate: new Date('2026-12-10T00:00:00Z'),
+      },
+    });
+    const file = join(outDir, content.fileName);
+    const stream = createWriteStream(file);
+    doc.pipe(stream);
+
+    const width = doc.page.width - 2 * MARGIN;
+    const text = (str, opts = {}) => doc.text(str, { width, lineGap: 2, ...opts });
+
+    doc.font('Helvetica-Bold').fontSize(9).fillColor(GRAY);
+    text(content.notice);
+    doc.moveDown(0.8);
+
+    doc.font('Helvetica-Bold').fontSize(20).fillColor(INK);
+    text(content.name);
+    doc.font('Helvetica').fontSize(12).fillColor(INK);
+    text(content.role);
+    doc.moveDown(0.3);
+    doc.fontSize(10.5).fillColor(GRAY);
+    text(content.contact);
+    text(`${content.portfolioLabel}: ${portfolioUrl ?? content.portfolioPlaceholder} | ${content.behanceLabel}: ${BEHANCE}`);
+
+    for (const section of content.sections) {
+      doc.moveDown(1);
+      doc.font('Helvetica-Bold').fontSize(11).fillColor(INK);
+      text(section.heading);
+      const y = doc.y + 1;
+      doc.moveTo(MARGIN, y).lineTo(MARGIN + width, y).lineWidth(0.5).strokeColor('#999999').stroke();
+      doc.y = y + 4;
+      doc.font('Helvetica').fontSize(10.5).fillColor(INK);
+      for (const line of section.lines) {
+        text(line, { paragraphGap: line.startsWith('• ') ? 1 : 2 });
+      }
+    }
+
+    if (doc.bufferedPageRange().count > 1) {
+      reject(new Error(`${content.fileName} exceeds one page`));
+    }
+    doc.end();
+    stream.on('finish', () => resolve(file));
+    stream.on('error', reject);
+  });
+}
+
+for (const content of Object.values(cv)) {
+  const file = await build(content);
+  console.log(`Wrote ${file}`);
+}
