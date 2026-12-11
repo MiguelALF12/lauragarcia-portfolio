@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <!-- Original abstract placeholder, not project artwork. -->
+  <rect width="800" height="600" fill="#F8EEF0"/>
+  <path d="M120 420c-40-140 60-280 220-290s300 90 300 220-120 210-270 200-220-40-250-130Z" fill="#D5A3AE"/>
+  <path d="M470 120c70-30 170 10 190 90s-40 150-120 150-130-60-130-120 20-100 60-120Z" fill="#C6E0F2"/>
+  <path d="M200 470c90-60 260-70 400-10" fill="none" stroke="#302B38" stroke-width="3" stroke-linecap="round"/>
+  <path d="M640 430Q640 470 680 470Q640 470 640 510Q640 470 600 470Q640 470 640 430Z" fill="#59416F"/>
+</svg>

@@ -1,0 +1,22 @@
+---
+import { copy } from '../data/portfolio';
+---
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <p>{copy.footer}</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--color-gray);
+  }
+
+  .footer__inner {
+    padding-block: 1.5rem;
+    font-size: var(--text-small);
+    color: var(--color-muted);
+    text-align: center;
+  }
+</style>

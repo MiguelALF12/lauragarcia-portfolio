@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <!-- Original abstract placeholder, not project artwork. -->
+  <rect width="800" height="600" fill="#EEF5FB"/>
+  <path d="M160 460a240 240 0 0 1 480 0Z" fill="#C6E0F2"/>
+  <path d="M240 460a160 160 0 0 1 320 0" fill="none" stroke="#302B38" stroke-width="3"/>
+  <path d="M320 460a80 80 0 0 1 160 0Z" fill="#D5A3AE"/>
+  <path d="M120 460h560" stroke="#E6E4E9" stroke-width="8" stroke-linecap="round"/>
+  <path d="M600 110Q600 140 630 140Q600 140 600 170Q600 140 570 140Q600 140 600 110Z" fill="#B9A5DB"/>
+  <path d="M150 150c40-30 90-30 130 0" fill="none" stroke="#59416F" stroke-width="3" stroke-linecap="round"/>
+</svg>

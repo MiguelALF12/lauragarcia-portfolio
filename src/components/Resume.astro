@@ -1,0 +1,136 @@
+---
+import { asset, copy, portfolio } from '../data/portfolio';
+const { cv } = copy;
+const [primary, ...others] = portfolio.resume.pdf;
+---
+
+<section id="cv" class="section resume" aria-labelledby="cv-title">
+  <div class="container resume__grid">
+    <svg class="resume__sheet" viewBox="0 0 210 297" role="img" aria-label="Representación de una hoja A4 con un CV de una columna" focusable="false">
+      <rect x="1" y="1" width="208" height="295" rx="10" fill="var(--color-surface)" stroke="var(--color-gray)" stroke-width="2" />
+      <rect x="24" y="28" width="92" height="12" rx="4" fill="var(--color-ink)" />
+      <rect x="24" y="46" width="60" height="6" rx="3" fill="var(--color-muted)" />
+      <rect x="24" y="58" width="140" height="4" rx="2" fill="var(--color-gray)" />
+      {[84, 140, 196, 244].map((y) => (
+        <g>
+          <rect x="24" y={y} width="54" height="6" rx="3" fill="var(--color-action)" />
+          <rect x="24" y={y + 14} width="162" height="4" rx="2" fill="var(--color-gray)" />
+          <rect x="24" y={y + 24} width="150" height="4" rx="2" fill="var(--color-gray)" />
+          <rect x="24" y={y + 34} width="120" height="4" rx="2" fill="var(--color-gray)" />
+        </g>
+      ))}
+      <path d="M180 24c0 9 0 9 9 9-9 0-9 0-9 9 0-9 0-9-9-9 9 0 9 0 9-9Z" fill="var(--color-rose)" />
+    </svg>
+
+    <div class="resume__text">
+      <h2 id="cv-title">{cv.title}</h2>
+      <p class="resume__intro">{cv.intro}</p>
+      <ul class="resume__features">
+        {cv.features.map((f) => <li>{f}</li>)}
+      </ul>
+
+      <div class="resume__example">
+        <p class="eyebrow">{cv.exampleLabel}</p>
+        <p class="resume__quote">«{cv.example}»</p>
+        <p class="resume__advice">{cv.advice}</p>
+      </div>
+
+      <div class="resume__actions">
+        {primary && (
+          <a class="button button--primary" href={asset(primary.href)} hreflang={primary.lang} type="application/pdf" download>
+            {primary.label}
+          </a>
+        )}
+        {others.map((file) => (
+          <a class="button button--secondary" href={asset(file.href)} hreflang={file.lang} type="application/pdf" download>
+            {file.label}
+          </a>
+        ))}
+        {portfolio.resume.docx?.map((file) => (
+          <a class="button button--secondary" href={asset(file.href)} hreflang={file.lang} download>
+            {file.label}
+          </a>
+        ))}
+      </div>
+
+      <p class="resume__disclaimer">{cv.disclaimer}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .resume {
+    background: var(--color-rose-soft);
+    border-radius: 120px 48px 48px 48px;
+    margin-inline: clamp(0px, 2vw, 24px);
+    margin-top: var(--section-space);
+  }
+
+  .resume__grid {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .resume__sheet {
+    width: min(240px, 60vw);
+    justify-self: center;
+    transform: rotate(-3deg);
+    filter: drop-shadow(0 12px 24px rgb(48 43 56 / 0.08));
+  }
+
+  .resume__text {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 60ch;
+  }
+
+  .resume__intro {
+    font-size: var(--text-lead);
+    line-height: 1.5;
+  }
+
+  .resume__features {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0;
+    padding-left: 1.25rem;
+    color: var(--color-muted);
+  }
+
+  .resume__features li::marker {
+    color: var(--color-rose);
+  }
+
+  .resume__example {
+    display: grid;
+    gap: 0.5rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--radius);
+    background: var(--color-surface);
+  }
+
+  .resume__quote {
+    font-family: var(--font-heading);
+    font-weight: 600;
+  }
+
+  .resume__advice,
+  .resume__disclaimer {
+    font-size: var(--text-small);
+    color: var(--color-muted);
+  }
+
+  .resume__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  @media (min-width: 768px) {
+    .resume__grid {
+      grid-template-columns: 1fr 2fr;
+      gap: 4rem;
+    }
+  }
+</style>

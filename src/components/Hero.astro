@@ -1,0 +1,87 @@
+---
+import { asset, copy } from '../data/portfolio';
+const { hero } = copy;
+---
+
+<section id="home" class="hero">
+  <div class="container hero__grid">
+    <div class="hero__text">
+      <p class="hero__note badge">{copy.previewNote}</p>
+      <p class="eyebrow">{hero.eyebrow}</p>
+      <h1>{hero.title}</h1>
+      <p class="hero__subtitle">{hero.subtitle}</p>
+      <p class="hero__body">{hero.text}</p>
+      <div class="hero__actions">
+        <a class="button button--primary" href={hero.primaryCta.href}>{hero.primaryCta.label}</a>
+        <a class="button button--secondary" href={hero.secondaryCta.href}>{hero.secondaryCta.label}</a>
+      </div>
+    </div>
+    <div class="hero__art">
+      <img src={asset('images/hero.svg')} alt={hero.illustrationAlt} width="560" height="480" fetchpriority="high" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: 40px var(--section-space);
+  }
+
+  .hero__grid {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .hero__text {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+  }
+
+  .hero__note {
+    margin-bottom: 0.5rem;
+  }
+
+  h1 {
+    font-size: var(--text-hero);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+  }
+
+  .hero__subtitle {
+    font-family: var(--font-heading);
+    font-size: var(--text-lead);
+    font-weight: 600;
+    color: var(--color-action);
+  }
+
+  .hero__body {
+    max-width: 34ch;
+    color: var(--color-muted);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+
+  .hero__art img {
+    width: 100%;
+    max-width: 520px;
+    margin-inline: auto;
+  }
+
+  @media (min-width: 900px) {
+    .hero {
+      padding-top: 64px;
+    }
+
+    .hero__grid {
+      grid-template-columns: 55fr 45fr;
+      gap: 3rem;
+    }
+  }
+</style>

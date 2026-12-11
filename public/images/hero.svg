@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 480" width="560" height="480">
+  <!-- Original lo-fi illustration: a generic designer at her desk with a sleeping dog. -->
+  <!-- Background shapes -->
+  <path d="M128 96C208 24 384 30 452 112c66 80 48 186-30 230-88 50-246 40-306-34-52-64-48-160 12-212Z" fill="#C6E0F2"/>
+  <path d="M452 46c34-8 66 16 68 50 2 30-24 54-56 52-30-2-50-26-46-56 2-22 14-40 34-46Z" fill="#D5A3AE" opacity="0.55"/>
+  <path d="M60 300c-6-30 18-56 46-52 26 4 38 34 22 58-16 22-62 22-68-6Z" fill="#B9A5DB" opacity="0.45"/>
+  <!-- Four-pointed stars -->
+  <path d="M96 92Q96 112 116 112Q96 112 96 132Q96 112 76 112Q96 112 96 92Z" fill="#B9A5DB"/>
+  <path d="M478 196Q478 208 490 208Q478 208 478 220Q478 208 466 208Q478 208 478 196Z" fill="#59416F"/>
+  <path d="M300 38Q300 46 308 46Q300 46 300 54Q300 46 292 46Q300 46 300 38Z" fill="#D5A3AE"/>
+  <!-- Thin line accent -->
+  <path d="M396 74c26-10 52-4 70 14" fill="none" stroke="#302B38" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- Floor -->
+  <path d="M40 438H528" stroke="#E6E4E9" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Designer: hair back, neck, sweater -->
+  <circle cx="262" cy="120" r="18" fill="#3E3548"/>
+  <rect x="241" y="196" width="22" height="18" rx="6" fill="#EFCFC8"/>
+  <path d="M186 336c0-72 26-118 66-124 42 6 70 52 70 124Z" fill="#D5A3AE"/>
+  <path d="M232 214c10 12 30 12 40 0" fill="none" stroke="#302B38" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
+  <!-- Head -->
+  <circle cx="252" cy="166" r="38" fill="#F3DAD3"/>
+  <path d="M214 172c-6-42 24-64 54-58 26 6 36 32 30 60-10-24-34-36-58-30-10 4-20 14-26 28Z" fill="#3E3548"/>
+  <path d="M234 176q6 5 12 0M260 176q6 5 12 0" fill="none" stroke="#302B38" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="232" cy="188" r="6" fill="#D5A3AE" opacity="0.6"/>
+  <circle cx="276" cy="188" r="6" fill="#D5A3AE" opacity="0.6"/>
+  <path d="M246 194q7 5 14 0" fill="none" stroke="#302B38" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Desk -->
+  <rect x="78" y="322" width="344" height="16" rx="8" fill="#FFFFFF" stroke="#302B38" stroke-width="1.5"/>
+  <rect x="92" y="338" width="316" height="96" rx="10" fill="#E6E4E9"/>
+  <path d="M120 370H190M120 398H190" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Tablet propped on desk -->
+  <path d="M206 322l14-54h92l-6 54Z" fill="#FFFFFF" stroke="#302B38" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M216 314l11-40h76l-4 40Z" fill="#C6E0F2"/>
+  <path d="M232 302c12-20 26-22 34-10s20 8 28-8" fill="none" stroke="#59416F" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="246" cy="286" r="5" fill="#D5A3AE"/>
+
+  <!-- Arms and hands -->
+  <path d="M206 250c-14 30-10 56 16 64" fill="none" stroke="#D5A3AE" stroke-width="22" stroke-linecap="round"/>
+  <path d="M300 250c14 26 12 44-8 50" fill="none" stroke="#D5A3AE" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="226" cy="314" r="9" fill="#F3DAD3"/>
+  <circle cx="290" cy="300" r="9" fill="#F3DAD3"/>
+  <!-- Stylus -->
+  <path d="M286 304l16-30" stroke="#59416F" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Sketchbook and pencil -->
+  <rect x="104" y="306" width="72" height="16" rx="4" fill="#C6E0F2" stroke="#302B38" stroke-width="1.5"/>
+  <path d="M112 300l52-8" stroke="#D5A3AE" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Mug with steam -->
+  <rect x="352" y="288" width="36" height="34" rx="8" fill="#B9A5DB"/>
+  <path d="M388 296c14 0 14 18 0 18" fill="none" stroke="#B9A5DB" stroke-width="5" stroke-linecap="round"/>
+  <path d="M362 278c-6-8 6-12 0-22M378 278c-6-8 6-12 0-22" fill="none" stroke="#625D6B" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- Sleeping dog on a cushion -->
+  <ellipse cx="482" cy="436" rx="66" ry="12" fill="#B9A5DB" opacity="0.6"/>
+  <path d="M424 418c-6 14 8 22 18 14" fill="none" stroke="#302B38" stroke-width="1.5" stroke-linecap="round"/>
+  <ellipse cx="474" cy="416" rx="50" ry="22" fill="#F6EFE9" stroke="#302B38" stroke-width="1.5"/>
+  <ellipse cx="466" cy="406" rx="16" ry="8" fill="#D5A3AE" opacity="0.55"/>
+  <circle cx="522" cy="414" r="20" fill="#F6EFE9" stroke="#302B38" stroke-width="1.5"/>
+  <path d="M512 400c-10 4-14 18-6 26 6-4 10-14 6-26Z" fill="#D5A3AE" stroke="#302B38" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M520 416q5 4 10 0" fill="none" stroke="#302B38" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="540" cy="420" r="3" fill="#302B38"/>
+  <path d="M494 434c-10 4-26 4-36 0" fill="none" stroke="#302B38" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+</svg>
