@@ -2,7 +2,8 @@
 
 Demo de un portafolio para Laura García, diseñadora gráfica: proyectos seleccionados, perfil, CV de ejemplo descargable y contacto. Es un punto de partida para que Laura lo personalice, no su sitio definitivo. El sitio se publica con `noindex` hasta que se apruebe su indexación.
 
-- **URL publicada:** pendiente (ver [Despliegue](#despliegue)).
+- **URL publicada:** https://miguelalf12.me/lauragarcia-portfolio/ (GitHub Pages; el dominio viene del sitio de usuario de la cuenta, ver D-011).
+- **Repositorio:** https://github.com/MiguelALF12/lauragarcia-portfolio
 - **Stack:** Astro (salida estática), TypeScript y CSS nativo. Sin backend ni servicios de pago.
 
 ## Requisitos
@@ -40,7 +41,7 @@ Hoy las tarjetas usan composiciones SVG originales, porque las portadas de Behan
 ### Regenerar el CV
 
 ```sh
-CV_PORTFOLIO_URL=https://<url-del-portafolio> npm run cv
+CV_PORTFOLIO_URL=https://miguelalf12.me/lauragarcia-portfolio/ npm run cv
 ```
 
 Sin `CV_PORTFOLIO_URL`, el PDF muestra `[URL del portafolio]`. Los PDF se versionan en git, así que hay que commitearlos junto con cualquier cambio en `src/data/cv.ts`. El CV es una plantilla de ejemplo: ningún formato garantiza superar un filtro ATS.
@@ -86,7 +87,8 @@ El workflow `.github/workflows/deploy.yml` compila y publica en GitHub Pages en 
 
 1. Crea el repositorio en GitHub y súbelo: `git remote add origin <url>` y `git push -u origin main`.
 2. En GitHub, ve a **Settings → Pages → Source** y elige **GitHub Actions**.
-3. El workflow calcula solo `SITE_URL` (`https://<owner>.github.io`) y `BASE_PATH` (`/<repo>`).
+3. El workflow calcula solo `SITE_URL` (`https://<owner>.github.io`) y `BASE_PATH` (`/<repo>`). En este repo, `SITE_URL` está definido como variable con el valor `https://miguelalf12.me`, porque la cuenta usa ese dominio.
+4. Para subir cambios al workflow, el token de `gh` necesita el scope `workflow`: `gh auth refresh -h github.com -s workflow`.
 
 Ten en cuenta que GitHub Pages es público aunque el sitio tenga `noindex`: `noindex` no es control de acceso.
 
