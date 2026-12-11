@@ -18,11 +18,15 @@ export interface Project {
 }
 
 export interface ResumeFile {
+  /** Language name shown to visitors, e.g. "Español". */
   label: string;
   /** Path relative to `public/`. */
   href: string;
   /** BCP 47 language tag of the document. */
   lang: string;
+  /** First-page preview image, path relative to `public/`. */
+  preview?: string;
+  previewAlt?: string;
 }
 
 export interface Portfolio {
@@ -57,44 +61,55 @@ export const portfolio: Portfolio = {
   },
   resume: {
     pdf: [
-      { label: 'Descargar CV de ejemplo (PDF)', href: 'cv/laura-garcia-cv-ejemplo-es.pdf', lang: 'es' },
-      { label: 'Versión en inglés (PDF)', href: 'cv/laura-garcia-cv-ejemplo-en.pdf', lang: 'en' },
+      {
+        label: 'Español',
+        href: 'cv/laura-garcia-cv-ejemplo-es.pdf',
+        lang: 'es',
+        preview: 'cv/previews/laura-garcia-cv-ejemplo-es.webp',
+        previewAlt: 'Vista previa del CV de ejemplo en español: una página, una columna, con campos entre corchetes para completar',
+      },
+      {
+        label: 'English',
+        href: 'cv/laura-garcia-cv-ejemplo-en.pdf',
+        lang: 'en',
+        preview: 'cv/previews/laura-garcia-cv-ejemplo-en.webp',
+        previewAlt: 'Vista previa del CV de ejemplo en inglés: una página, una columna, con campos entre corchetes para completar',
+      },
     ],
   },
-  // Titles and URLs verified on Behance on 2026-12-10. Covers are
-  // "All Rights Reserved", so images are original abstract placeholders
-  // until Laura authorizes reuse of the real covers.
+  // Titles, URLs and covers from Laura's Behance profile, verified on
+  // 2026-12-10. Laura authorized reusing the covers in this portfolio (D-012).
   projects: [
     {
       title: 'Branding Santo Bambú',
-      image: 'images/projects/placeholder-1.svg',
-      alt: 'Composición abstracta de ejemplo con formas orgánicas en rosa y azul',
+      image: 'images/projects/santo-bambu.webp',
+      alt: 'Logotipo de Santo Bambú, salón de eventos y hotel, sobre la fotografía de una piscina rodeada de selva',
       url: 'https://www.behance.net/gallery/254807407/Branding-Santo-Bambu',
-      isPlaceholder: true,
+      isPlaceholder: false,
       sourceUrl: BEHANCE_PROFILE,
     },
     {
       title: 'Omnia Branding',
-      image: 'images/projects/placeholder-2.svg',
-      alt: 'Composición abstracta de ejemplo con círculos y una estrella en púrpura',
+      image: 'images/projects/omnia.webp',
+      alt: 'Logotipo de Omnia Yoga Studio sobre la fotografía de una mujer meditando',
       url: 'https://www.behance.net/gallery/246036873/Omnia-Branding',
-      isPlaceholder: true,
+      isPlaceholder: false,
       sourceUrl: BEHANCE_PROFILE,
     },
     {
       title: 'Creación de Logo 5TO ELEMENTO',
-      image: 'images/projects/placeholder-3.svg',
-      alt: 'Composición abstracta de ejemplo con arcos y trazos finos en azul y gris',
+      image: 'images/projects/5to-elemento.webp',
+      alt: 'Logotipo de 5to Elemento con palmeras dentro de un marcador de ubicación, junto a una cascada en la selva',
       url: 'https://www.behance.net/gallery/245484631/Creacion-de-Logo-5TO-ELEMENTO',
-      isPlaceholder: true,
+      isPlaceholder: false,
       sourceUrl: BEHANCE_PROFILE,
     },
     {
       title: 'Piezas Para Redes Sociales',
-      image: 'images/projects/placeholder-4.svg',
-      alt: 'Composición abstracta de ejemplo con tarjetas superpuestas en tonos pastel',
+      image: 'images/projects/redes-sociales.webp',
+      alt: 'Portada amarilla con el texto «Redes sociales» y emojis sobre papel arrugado',
       url: 'https://www.behance.net/gallery/123405395/Piezas-Para-Redes-Sociales',
-      isPlaceholder: true,
+      isPlaceholder: false,
       sourceUrl: BEHANCE_PROFILE,
     },
   ],
@@ -149,6 +164,9 @@ export const copy = {
       'Palabras clave relevantes para cada vacante.',
       'Enlace al portafolio y a Behance.',
     ],
+    documentsLabel: 'Descarga la plantilla',
+    viewLabel: 'Ver PDF',
+    downloadLabel: 'Descargar',
     exampleLabel: 'Ejemplo de redacción',
     example: 'Diseñé [entregable] para [objetivo], utilizando [herramienta], con [resultado verificable].',
     advice: 'Adapta el CV a cada oferta y no incluyas métricas que no puedas respaldar.',
