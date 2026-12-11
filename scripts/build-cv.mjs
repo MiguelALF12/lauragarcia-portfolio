@@ -1,7 +1,12 @@
-// Generates the sample CV PDFs into public/cv/ (D-007).
+// Generates the sample CV PDFs into public/cv/ and their first-page previews
+// into public/cv/previews/ (D-007, D-013).
 // Usage: CV_PORTFOLIO_URL=https://... npm run cv
-// Commit the regenerated PDFs together with any CV content change.
-import { createWriteStream, mkdirSync } from 'node:fs';
+// Commit the regenerated files together with any CV content change.
+// Previews need macOS `sips` and `cwebp`; without them the PDFs are still
+// generated and the existing previews are kept.
+import { execFileSync } from 'node:child_process';
+import { createWriteStream, mkdirSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import PDFDocument from 'pdfkit';
@@ -9,7 +14,8 @@ import { cv, BEHANCE } from '../src/data/cv.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = join(root, 'public', 'cv');
-mkdirSync(outDir, { recursive: true });
+const previewDir = join(outDir, 'previews');
+mkdirSync(previewDir, { recursive: true });
 
 const portfolioUrl = process.env.CV_PORTFOLIO_URL;
 const MM = 72 / 25.4;
@@ -77,7 +83,34 @@ function build(content) {
   });
 }
 
+function hasCommand(cmd) {
+  try {
+    execFileSync('which', [cmd], { stdio: 'ignore' });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Render page 1 of a PDF to an 800px-wide WebP preview. */
+function renderPreview(pdfFile, fileName) {
+  const png = join(tmpdir(), `${fileName}.png`);
+  const webp = join(previewDir, fileName.replace(/\.pdf$/, '.webp'));
+  execFileSync('sips', ['-s', 'format', 'png', '-Z', '1600', pdfFile, '--out', png], { stdio: 'ignore' });
+  execFileSync('cwebp', ['-quiet', '-q', '85', '-resize', '800', '0', png, '-o', webp]);
+  rmSync(png, { force: true });
+  return webp;
+}
+
+const canPreview = hasCommand('sips') && hasCommand('cwebp');
+if (!canPreview) {
+  console.warn('sips or cwebp not found: PDFs generated, previews not regenerated.');
+}
+
 for (const content of Object.values(cv)) {
   const file = await build(content);
   console.log(`Wrote ${file}`);
+  if (canPreview) {
+    console.log(`Wrote ${renderPreview(file, content.fileName)}`);
+  }
 }
