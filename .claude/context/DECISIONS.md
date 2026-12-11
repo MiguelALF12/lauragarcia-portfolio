@@ -76,3 +76,9 @@ Entry format:
 - Decision: The CV files are named `public/cv/laura-garcia-cv-ejemplo-<lang>.pdf`, which combines the brief's name with D-005's per-language files and D-007's folder. They are generated with pdfkit using the Helvetica standard font, as tagged PDFs with a language set, on one A4 page.
 - Why: pdfkit produces selectable, correctly ordered text with a single small dev dependency (text order verified with pypdf).
 - Alternatives: Headless-browser print to PDF (rejected: heavy dependency, per D-007).
+
+## D-011 — Initial deploy URL: GitHub Pages subpath
+- Date: 2026-12-10 · Phase: Phase 01 · Status: accepted
+- Decision: Deploy to GitHub Pages in the public repo `MiguelALF12/lauragarcia-portfolio`. The owner's account already maps its user site to `miguelalf12.me`, so the site is served at `https://miguelalf12.me/lauragarcia-portfolio/`. The repo variable `SITE_URL=https://miguelalf12.me` is set, and `BASE_PATH` stays `/lauragarcia-portfolio`.
+- Why: The owner chose the initial plan. A custom domain for Laura comes later, and other hosts are not wanted yet.
+- Alternatives: Subdomain such as `laura.miguelalf12.me` (deferred: the URL carries the owner's name); Cloudflare Pages or Netlify root URL (deferred by the owner); Laura's own domain (later phase, paid). All of them only need `BASE_PATH=/` and `SITE_URL` (D-003).
