@@ -51,7 +51,9 @@ function build(content) {
     doc.moveDown(0.3);
     doc.fontSize(10.5).fillColor(GRAY);
     text(content.contact);
-    text(`${content.portfolioLabel}: ${portfolioUrl ?? content.portfolioPlaceholder} | ${content.behanceLabel}: ${BEHANCE}`);
+    // One link per line so URLs never wrap mid-link.
+    text(`${content.portfolioLabel}: ${portfolioUrl ?? content.portfolioPlaceholder}`);
+    text(`${content.behanceLabel}: ${BEHANCE}`);
 
     for (const section of content.sections) {
       doc.moveDown(1);
